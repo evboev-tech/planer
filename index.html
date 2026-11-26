@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Охотоморье — B2B Промо-планер и P&amp;L Аналитика</title>
+<style>
+:root{--primary:#0f3d5e;--primary-light:#1a5680;--accent:#c9302c;--bg:#f0f4f8;--card:#fff;--border:#d9e2ec;--text:#102a43;--muted:#627d98;--success:#1b6535;--success-bg:#e3f9e5;--warn:#8d2b0b;--warn-bg:#ffeed9;--gold:#b7791f;}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:0;line-height:1.45;font-size:14px}
+header{background:var(--primary);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h1{margin:0;font-size:20px}
+header .sub{font-size:12.5px;opacity:.85}
+.hdr-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:none;border-radius:6px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+.btn-p{background:var(--primary);color:#fff}.btn-p:hover{background:var(--primary-light)}
+.btn-a{background:var(--accent);color:#fff}.btn-a:hover{background:#a82320}
+.btn-g{background:#eef3f7;border:1px solid #bcccdc;color:var(--primary)}.btn-g:hover{background:#dce6f0}
+.btn-sm{padding:5px 10px;font-size:12px}
+nav.tabs{background:var(--card);border-bottom:1px solid var(--border);padding:0 20px;display:flex;gap:4px;overflow-x:auto}
+nav.tabs button{background:none;border:none;border-bottom:3px solid transparent;padding:13px 16px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav.tabs button.active{color:var(--primary);border-bottom-color:var(--accent)}
+main{max-width:1440px;margin:0 auto;padding:20px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 6px;font-size:17px;color:var(--primary)}
+.card h3{margin:18px 0 8px;font-size:14.5px;color:var(--primary)}
+.hint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+label{display:block;font-size:12.5px;font-weight:600;margin:8px 0 4px}
+select,input,textarea{padding:8px 10px;border:1px solid var(--border);border-radius:6px;font-size:13.5px;font-family:inherit;outline:none;background:#fff;color:var(--text)}
+select:focus,input:focus,textarea:focus{border-color:var(--primary)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1;min-width:150px}
+.row>.nogrow{flex:0 0 auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+th{background:#f8fafc;color:var(--primary);font-weight:700;white-space:nowrap;position:sticky;top:0}
+td input{width:90px;padding:5px 7px;text-align:right}
+.tag{display:inline-block;padding:2px 9px;border-radius:11px;font-size:11.5px;font-weight:700}
+.t-cli{background:#e6f0fa;color:var(--primary)}
+.t-prod{background:#fdf3e7;color:var(--gold)}
+.t-ok{background:var(--success-bg);color:var(--success)}
+.t-warn{background:var(--warn-bg);color:var(--warn)}
+.t-info{background:#eef2f6;color:#486581}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mono{font-family:Consolas,monospace;font-size:12.5px;background:#f8fafc;border:1px solid var(--border);border-radius:6px;padding:12px;white-space:pre-wrap;word-break:break-word;max-height:340px;overflow-y:auto}
+.alert{padding:10px 14px;border-radius:6px;font-size:13px;margin:10px 0;display:none}
+.alert.show{display:block}
+.a-warn{background:var(--warn-bg);color:var(--warn);border:1px solid #f7c99b}
+.a-ok{background:var(--success-bg);color:var(--success);border:1px solid #a3e4ab}
+.badge-seg{padding:3px 9px;border-radius:11px;font-size:11.5px;font-weight:700;display:inline-block}
+.s-up{background:#e6f0fa;color:var(--primary)}.s-mono{background:#fdf3e7;color:var(--gold)}.s-sleep{background:#ffe3e3;color:#9b1c1c}.s-core{background:var(--success-bg);color:var(--success)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.mech-card{border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:12px;background:#fbfdff}
+.mech-card b{color:var(--primary)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.kpi .item{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
+.kpi .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.kpi .v{font-size:19px;font-weight:800;color:var(--primary);margin-top:4px}
+.cal{width:100%;border-collapse:collapse;table-layout:fixed}
+.cal th,.cal td{padding:6px 6px;font-size:11.5px;border:1px solid var(--border);text-align:center}
+.cal th.wk{background:var(--primary);color:#fff;font-size:12px}
+.cal td.off{background:#f1f5f9;color:#a0aec0}
+.cal .bar{border-radius:5px;padding:4px 6px;font-size:11px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar.c{background:var(--primary-light)}.bar.p{background:var(--gold)}
+.cal .row-lbl{font-size:11.5px;font-weight:700;color:var(--primary);text-align:left;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.conflict{outline:2px solid var(--accent);outline-offset:-2px}
+.tabs-mini{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--primary);color:#fff;padding:12px 18px;border-radius:8px;font-size:13.5px;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.25);z-index:3000;display:none}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Охотоморье · B2B Промо-планер &amp; P&amp;L Аналитика</h1>
+  <div class="sub">Синхронизация с порталом (Supabase) · Спринты 14 дней · Склад: МО, г. Люберцы</div></div>
+  <div class="hdr-actions">
+    <label style="color:#fff;font-size:12.5px"><input type="checkbox" id="globalVat" checked onchange="renderAll()"> Цены с НДС</label>
+    <button class="btn btn-g" onclick="resetState()">Сброс демо-данных</button>
+  </div>
+</header>
+<nav class="tabs" id="tabsNav"></nav>
+<main>
+  <section id="tab1" class="active"></section>
+  <section id="tab2"></section>
+  <section id="tab3"></section>
+  <section id="tab4"></section>
+  <section id="tab5"></section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+/* ============ КОНСТАНТЫ И ДАННЫЕ ============ */
+const TIERS=[
+ {name:'Базовый',min:0,pct:0},
+ {name:'Серебряный',min:300000,pct:3},
+ {name:'Золотой',min:800000,pct:5},
+ {name:'VIP',min:1500000,pct:8}
+];
+const DEPOSIT_STD=2, MIX_PCT=2, QUANT_PCT=1, MIN_ORDER_STD=100000;
+const CATS=['Икра (ж/б)','Икра (пластик)','Икра (стекло)','Икра (весовая)','Гастрономия','Пресервы','Консервы'];
+const B2B_CATS=['Куботейнеры 25 кг (весовая)','Жестебанка','Стекло','Пресервы/Гастрономия'];
+
+const products=[
+ {id:1,cat:'Икра (ж/б)',name:'Икра НЕРКА «Охотоморье. Отборная» (ГОСТ, ж/б №22)',weight:'110 г',pack:126,noVat:317,vat:372},
+ {id:2,cat:'Икра (ж/б)',name:'Икра ГОРБУША «Охотоморье. Отборная» (ГОСТ, ж/б №22)',weight:'110 г',pack:126,noVat:322,vat:378},
+ {id:3,cat:'Икра (ж/б)',name:'Икра КЕТА «Охотоморье. Отборная» (ГОСТ, ж/б №22)',weight:'110 г',pack:126,noVat:333,vat:391},
+ {id:4,cat:'Икра (ж/б)',name:'Икра НЕРКА «Охотоморье. Отборная» (ГОСТ, ж/б №22)',weight:'130 г',pack:60,noVat:369,vat:434},
+ {id:5,cat:'Икра (ж/б)',name:'Икра ГОРБУША «Охотоморье. Отборная» (ГОСТ, ж/б №22)',weight:'130 г',pack:60,noVat:375,vat:441},
+ {id:6,cat:'Икра (ж/б)',name:'Икра КЕТА «Охотоморье. Отборная» (ГОСТ, ж/б №22)',weight:'130 г',pack:60,noVat:388,vat:456},
+ {id:7,cat:'Икра (ж/б)',name:'Икра ГОРБУША «Охотоморье.» (ГОСТ, ж/б)',weight:'130 г',pack:108,noVat:360,vat:425},
+ {id:8,cat:'Икра (ж/б)',name:'Икра НЕРКА «Охотоморье.» (ГОСТ, ж/б)',weight:'130 г',pack:108,noVat:350,vat:413},
+ {id:9,cat:'Икра (пластик)',name:'Икра НЕРКА «Отборная» (ТУ, пластик)',weight:'250 г',pack:30,noVat:667,vat:786},
+ {id:10,cat:'Икра (пластик)',name:'Икра ГОРБУША «Отборная» (ТУ, пластик)',weight:'250 г',pack:30,noVat:692,vat:815},
+ {id:11,cat:'Икра (пластик)',name:'Икра КЕТА «Отборная» (ТУ, пластик)',weight:'250 г',pack:30,noVat:717,vat:845},
+ {id:12,cat:'Икра (пластик)',name:'Икра НЕРКА «Отборная» (ТУ, пластик)',weight:'500 г',pack:16,noVat:1319,vat:1555},
+ {id:13,cat:'Икра (пластик)',name:'Икра ГОРБУША «Отборная» (ТУ, пластик)',weight:'500 г',pack:16,noVat:1370,vat:1614},
+ {id:14,cat:'Икра (пластик)',name:'Икра КЕТА «Отборная» (ТУ, пластик)',weight:'500 г',pack:16,noVat:1419,vat:1673},
+ {id:15,cat:'Икра (пластик)',name:'Икра ГОРБУША «Красный Стандарт» (ТУ, пластик)',weight:'250 г',pack:30,noVat:663,vat:781},
+ {id:16,cat:'Икра (пластик)',name:'Икра ГОРБУША «Красный Стандарт» (ТУ, пластик)',weight:'500 г',pack:24,noVat:1310,vat:1546},
+ {id:17,cat:'Икра (стекло)',name:'Икра ГОРБУША «Отборная» (стекло)',weight:'90 г',pack:50,noVat:274,vat:320},
+ {id:18,cat:'Икра (стекло)',name:'Икра НЕРКА «Отборная» (стекло)',weight:'100 г',pack:50,noVat:296,vat:347},
+ {id:19,cat:'Икра (стекло)',name:'Икра ГОРБУША «Отборная» (стекло)',weight:'100 г',pack:50,noVat:301,vat:353},
+ {id:20,cat:'Икра (стекло)',name:'Икра ГОРБУША «Отборная» (стекло)',weight:'150 г',pack:46,noVat:443,vat:519},
+ {id:21,cat:'Икра (стекло)',name:'Икра НЕРКА «Отборная» (стекло)',weight:'200 г',pack:32,noVat:575,vat:676},
+ {id:22,cat:'Икра (стекло)',name:'Икра ГОРБУША «Отборная» (стекло)',weight:'200 г',pack:32,noVat:586,vat:688},
+ {id:23,cat:'Икра (стекло)',name:'Икра НЕРКА «Отборная» (евро-замок)',weight:'230 г',pack:16,noVat:707,vat:824},
+ {id:24,cat:'Икра (стекло)',name:'Икра ГОРБУША «Отборная» (евро-замок)',weight:'230 г',pack:16,noVat:719,vat:837},
+ {id:25,cat:'Икра (стекло)',name:'Икра НЕРКА «Отборная» (евро-замок)',weight:'320 г',pack:16,noVat:956,vat:1116},
+ {id:26,cat:'Икра (стекло)',name:'Икра ГОРБУША «Отборная» (евро-замок)',weight:'320 г',pack:16,noVat:972,vat:1135},
+ {id:27,cat:'Икра (стекло)',name:'Икра НЕРКА «Отборная» (евро-замок)',weight:'500 г',pack:9,noVat:1458,vat:1707},
+ {id:28,cat:'Икра (стекло)',name:'Икра ГОРБУША «Отборная» (евро-замок)',weight:'500 г',pack:9,noVat:1483,vat:1736},
+ {id:29,cat:'Икра (стекло)',name:'Икра НЕРКА «Отборная» (евро-замок)',weight:'600 г',pack:9,noVat:1729,vat:2026},
+ {id:30,cat:'Икра (стекло)',name:'Икра ГОРБУША «Отборная» (евро-замок)',weight:'600 г',pack:9,noVat:1759,vat:2062},
+ {id:31,cat:'Икра (стекло)',name:'Икра ГОРБУША «Красный Стандарт» (твист-офф)',weight:'90 г',pack:50,noVat:259,vat:303},
+ {id:32,cat:'Икра (стекло)',name:'Икра ГОРБУША «Красный Стандарт» (твист-офф)',weight:'100 г',pack:50,noVat:285,vat:333},
+ {id:33,cat:'Икра (стекло)',name:'Икра ГОРБУША «Красный Стандарт» (твист-офф)',weight:'200 г',pack:32,noVat:553,vat:649},
+ {id:34,cat:'Икра (стекло)',name:'Икра ГОРБУША «Красный Стандарт» (евро-замок)',weight:'230 г',pack:16,noVat:681,vat:793},
+ {id:35,cat:'Икра (стекло)',name:'Икра ГОРБУША «Красный Стандарт» (евро-замок)',weight:'320 г',pack:16,noVat:919,vat:1073},
+ {id:36,cat:'Икра (стекло)',name:'Икра ГОРБУША «Красный Стандарт» (евро-замок)',weight:'500 г',pack:9,noVat:1400,vat:1639},
+ {id:37,cat:'Икра (стекло)',name:'Икра ГОРБУША «Красный Стандарт» (евро-замок)',weight:'600 г',pack:9,noVat:1660,vat:1945},
+ {id:38,cat:'Икра (весовая)',name:'Икра зернистая НЕРКА, Камчатка (куботейнер 25 кг, цена за 1 кг)',weight:'1 кг',pack:25,noVat:2500,vat:2950},
+ {id:39,cat:'Икра (весовая)',name:'Икра зернистая ГОРБУША (куботейнер 25-26 кг, цена за 1 кг)',weight:'1 кг',pack:25,noVat:2650,vat:3125},
+ {id:40,cat:'Икра (весовая)',name:'Икра зернистая КЕТА (куботейнер 25 кг, цена за 1 кг)',weight:'1 кг',pack:25,noVat:2750,vat:3245},
+ {id:41,cat:'Гастрономия',name:'Нерка балык х/к в/у (копчение на ольхе, цена за 1 кг)',weight:'1 кг',pack:6,noVat:660,vat:726},
+ {id:42,cat:'Гастрономия',name:'Нерка филе кусочки х/к в/у 100 г (копчение на ольхе)',weight:'100 г',pack:50,noVat:50,vat:55},
+ {id:43,cat:'Гастрономия',name:'Нерка теша х/к в/у 1,0 кг (копчение на ольхе)',weight:'1 кг',pack:6,noVat:200,vat:220},
+ {id:44,cat:'Гастрономия',name:'Нерка филе кусок с/с в/у 200 г (на подложке)',weight:'200 г',pack:15,noVat:185,vat:204},
+ {id:45,cat:'Гастрономия',name:'Сельдь Олюторская с/с в/у 400+ (цена за 1 кг)',weight:'1 кг',pack:6,noVat:198,vat:198},
+ {id:46,cat:'Пресервы',name:'Сельдь филе кусочки в масле 220 г (стекло)',weight:'220 г',pack:32,noVat:80,vat:80},
+ {id:47,cat:'Пресервы',name:'Икра сельди в масле 200 г «Охотоморье» (в ястыках, стекло)',weight:'200 г',pack:32,noVat:110,vat:110},
+ {id:48,cat:'Пресервы',name:'Икра сельди в масле 180 г «Красный Стандарт» (пластик)',weight:'180 г',pack:25,noVat:85,vat:85},
+ {id:49,cat:'Пресервы',name:'Икра сельди в масле 3100 г «Красный Стандарт» (пластик)',weight:'3100 г',pack:1,noVat:1300,vat:1300},
+ {id:50,cat:'Пресервы',name:'Сельдь филе в масле 3 кг (филе 2,7 кг, контейнер)',weight:'3 кг',pack:1,noVat:550,vat:550},
+ {id:51,cat:'Пресервы',name:'Сельдь Олюторская с/с ведро 6 кг (цена за 1 кг)',weight:'1 кг',pack:5,noVat:128,vat:128},
+ {id:52,cat:'Консервы',name:'Горбуша натуральная «ТУНАЙЧА» (ГОСТ 32156-2013, ж/б №5)',weight:'225 г',pack:48,noVat:68,vat:68},
+ {id:53,cat:'Консервы',name:'Печень трески натуральная «Боско-Морепродукт» (ГОСТ, ж/б №3)',weight:'230 г',pack:48,noVat:110,vat:110},
+ {id:54,cat:'Консервы',name:'Печень трески по-мурмански («Мурмансельдь 2», с ключом)',weight:'230 г',pack:48,noVat:85,vat:85},
+ {id:55,cat:'Консервы',name:'Сайра натуральная «ДОБРОФЛОТ» (ГОСТ, ж/б №6)',weight:'245 г',pack:48,noVat:70,vat:70}
+];
+products.forEach(p=>{p.cost=Math.round(p.noVat*0.75);});
+
+function demoClients(){
+ return [
+  {inn:'7712345678',name:'ООО «СеверРыбТорг»',turnover60:1650000,lastOrderDays:4,cats:['Икра (ж/б)','Икра (пластик)','Икра (стекло)','Пресервы'],avgOrder:825000},
+  {inn:'7723456789',name:'ТД «Деликатес Маркет»',turnover60:890000,lastOrderDays:9,cats:['Икра (ж/б)','Икра (стекло)'],avgOrder:445000},
+  {inn:'5029876543',name:'ИП Соколов А.В.',turnover60:420000,lastOrderDays:14,cats:['Икра (пластик)'],avgOrder:210000},
+  {inn:'7701112223',name:'ООО «Новый Партнер»',turnover60:0,lastOrderDays:null,cats:[],avgOrder:0},
+  {inn:'3661234567',name:'ООО «Рыбный Дом Воронеж»',turnover60:282000,lastOrderDays:6,cats:['Икра (ж/б)','Консервы'],avgOrder:141000},
+  {inn:'7802345678',name:'ООО «БалтСиФуд»',turnover60:1480000,lastOrderDays:7,cats:['Икра (ж/б)','Икра (весовая)','Гастрономия','Пресервы','Консервы'],avgOrder:740000},
+  {inn:'2310456789',name:'ИП Кубанская Лавка',turnover60:290000,lastOrderDays:41,cats:['Икра (стекло)'],avgOrder:145000},
+  {inn:'5402987654',name:'ООО «Сибирь Гурмэ»',turnover60:762000,lastOrderDays:52,cats:['Икра (пластик)','Пресервы'],avgOrder:381000},
+  {inn:'6609876543',name:'ООО «Урал Опера»',turnover60:158000,lastOrderDays:37,cats:['Икра (стекло)','Пресервы'],avgOrder:79000},
+  {inn:'2503456789',name:'ООО «ДальРыбОПТ»',turnover60:1210000,lastOrderDays:11,cats:['Икра (весовая)','Икра (ж/б)','Икра (стекло)','Гастрономия'],avgOrder:605000}
+ ];
+}
+let demoPerfSeed=[
+ {before:210,during:340,after:280,sold:190},
+ {before:120,during:150,after:55,sold:95},
+ {before:80,during:170,after:150,sold:120},
+ {before:45,during:48,after:44,sold:60}
+];
+
+/* ============ СОСТОЯНИЕ ============ */
+let S={clients:[],promos:[],salesLog:[],importMeta:null,settings:{cap:10,marginFloor:15},perf:{}};
+function saveState(){try{localStorage.setItem('okhm_planner_v1',JSON.stringify(S));}catch(e){}}
+function loadState(){try{const s=localStorage.getItem('okhm_planner_v1');if(s){const o=JSON.parse(s);if(o&&o.promos)return o;}}catch(e){}return null;}
+function resetState(){localStorage.removeItem('okhm_planner_v1');S={clients:demoClients(),promos:[],salesLog:[],importMeta:null,settings:{cap:10,marginFloor:15},perf:{}};seedPerf();saveState();renderAll();toast('Демо-данные восстановлены');}
+function seedPerf(){S.perf={};S.promos.forEach((p,i)=>{if(!S.perf[p.id]){const d=demoPerfSeed[i%demoPerfSeed.length];S.perf[p.id]={before:d.before,during:d.during,after:d.after,sold:d.sold};}});}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2800);}
+const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const fmt2=n=>n.toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pct=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2})+'%';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const prodById=id=>products.find(p=>p.id===+id);
+const priceOf=p=>document.getElementById('globalVat').checked?p.vat:p.noVat;
+
+function tierOf(turnover){let t=TIERS[0];for(const x of TIERS){if(turnover>=x.min)t=x;}return t;}
+function tierIdx(turnover){let i=0;TIERS.forEach((x,k)=>{if(turnover>=x.min)i=k;});return i;}
+function gapToNext(turnover){const i=tierIdx(turnover);if(i>=TIERS.length-1)return null;return TIERS[i+1].min-turnover;}
+
+/* Сегментация RFM */
+function segmentOf(c){
+ const gap=gapToNext(c.turnover60);
+ if(c.lastOrderDays===null||c.lastOrderDays>30)return 'sleep';
+ if(gap!==null&&gap<=TIERS[tierIdx(c.turnover60)].min*0.25&&gap>0)return 'up';
+ if(c.turnover60>=800000&&c.cats.length>=3)return 'core';
+ if(c.cats.length<=2)return 'mono';
+ return 'core';
+}
+const SEG_LABEL={up:'Кандидат на апгрейд',mono:'Моно-покупатель',sleep:'Спящий / риск оттока',core:'VIP / Золотое ядро'};
+
+/* Дата и спринты */
+function mondayOf(d){const x=new Date(d);const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x;}
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+const dstr=d=>d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'});
+const iso=d=>d.toISOString().slice(0,10);
+function sprintStart(){return mondayOf(new Date());}
+let cartSim={inn:null,qty:{},deposit:false};
+
+/* ============ МЕХАНИКИ ============ */
+const MECH={
+ upgrade:{label:'«Дожми до статуса»',tag:'client',desc:'Прогресс-бар для ИНН: при доборе дефицита в корзине портал авансом включает скидку следующего статуса.'},
+ cross:{label:'«Кросс-категорийный бустер»',tag:'client',desc:'Спеццена на 1 коробку 3-й недостающей категории.'},
+ sleep:{label:'«Мягкий возврат спящих»',tag:'client',desc:'Переопределяет минимальный заказ 100 000 → 70 000 ₽ для выбранных ИНН.'},
+ deposit:{label:'«Депозитный кэшбэк»',tag:'client',desc:'Бонус депозита +2% → +3…4% на 14 дней.'},
+ bundle:{label:'«Комплект (сбалансированный сет)»',tag:'product',desc:'Бандл из 3 категорий с пакетной скидкой.'},
+ novelty:{label:'«Скидка на новинку (с квотой)»',tag:'product',desc:'Спеццена только на первые 1–2 коробки в заказе.'},
+ loco:{label:'«Паровоз: хит + сток/новинка»',tag:'product',desc:'Скидка на прицепной SKU активируется при наличии хита в корзине.'},
+ steps:{label:'«Ступенчатый объем на SKU»',tag:'product',desc:'Лестница скидок от количества коробок (от 5 / от 10 кор.).'}
+};
+
+function addPromo(p){
+ p.id='pm'+Date.now()+Math.floor(Math.random()*999);
+ p.active=true;
+ const st=sprintStart();
+ if(!p.from)p.from=iso(st);
+ if(!p.to)p.to=iso(addD(st,13));
+ S.promos.push(p);S.perf[p.id]={before:0,during:0,after:0,sold:0};
+ if(S.salesLog&&S.salesLog.length)recalcPnlFromSales(true);
+ saveState();renderAll();toast('Акция «'+p.name+'» добавлена в спринт');
+}
+
+/* ============ РЕНДЕР КАРКАСА ============ */
+const TABS=[
+ {id:'tab1',t:'1. Клиенты и клиентские акции'},
+ {id:'tab2',t:'2. Товарные акции и сток'},
+ {id:'tab3',t:'3. Календарь спринтов'},
+ {id:'tab4',t:'4. Экономика и P&L'},
+ {id:'tab5',t:'5. Синхронизация с порталом и ботами'}
+];
+document.getElementById('tabsNav').innerHTML=TABS.map((t,i)=>'<button class="'+(i===0?'active':'')+'" onclick="showTab(\''+t.id+'\',this)">'+t.t+'</button>').join('');
+function showTab(id,btn){
+ document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');
+}
+function renderAll(){renderTab1();renderTab2();renderTab3();renderTab4();renderTab5();saveState();}
+
+/* ============ ПАРСИНГ 1С И АВТОРАСЧЁТ P&L ============ */
+function parseDateStr(d){
+ if(!d)return null;
+ const s=String(d).trim();
+ let m=s.match(/^(\d{2})\.(\d{2})\.(\d{4})/);
+ if(m)return new Date(+m[3],+m[2]-1,+m[1]);
+ const x=new Date(s);
+ return isNaN(x)?null:x;
+}
+function numVal(v){return parseFloat(String(v||'0').replace(/\s/g,'').replace(',','.'))||0;}
+function parse1cRows(txt){
+ const text=txt.replace(/\r/g,'');
+ const lines=text.split('\n').filter(l=>l.trim());
+ if(lines.length<2)return null;
+ const head=lines[0].toLowerCase();
+ const sep=(head.split(';').length>head.split(',').length)?';':',';
+ const cell=l=>l.split(sep).map(x=>x.replace(/^"|"$/g,'').trim());
+ const hi=cell(lines[0]);
+ const idx=n=>hi.findIndex(h=>h.includes(n));
+ const iInn=idx('инн');
+ const iName=idx('контрагент')>=0?idx('контрагент'):idx('наимен');
+ const iCat=idx('катег');
+ const iSum=idx('сумм');
+ const iCost=idx('себест');
+ const iDate=idx('дат');
+ const iSku=idx('sku')>=0?idx('sku'):(idx('код')>=0?idx('код'):idx('арт'));
+ const iBoxes=idx('короб')>=0?idx('короб'):idx('кор');
+ const iQty=idx('кол')>=0?idx('кол'):idx('шт');
+ if(iInn<0||iSum<0)return null;
+ const rows=[];
+ for(let i=1;i<lines.length;i++){
+  const c=cell(lines[i]);
+  const inn=(c[iInn]||'').replace(/\D/g,'');
+  if(!inn)continue;
+  const sum=numVal(c[iSum]);
+  const cost=iCost>=0?numVal(c[iCost]):0;
+  const dt=iDate>=0?parseDateStr(c[iDate]):null;
+  const skuRaw=iSku>=0?c[iSku]:'';
+  const skuId=parseInt(String(skuRaw).replace(/\D/g,''),10)||null;
+  const prod=skuId?prodById(skuId):null;
+  let boxes=iBoxes>=0?numVal(c[iBoxes]):0;
+  const units=iQty>=0?numVal(c[iQty]):0;
+  if(!boxes){
+   if(units>0&&prod)boxes=units/prod.pack;
+   else if(prod){
+    const unitP=priceOf(prod)||prod.vat;
+    boxes=sum/(unitP*prod.pack);
+   }else{
+    boxes=sum/28000;
+   }
+  }
+  rows.push({
+   inn,
+   name:c[iName]||('ИНН '+inn),
+   cat:c[iCat]||(prod?prod.cat:''),
+   sum,
+   cost,
+   dt:dt?iso(dt):null,
+   sku:prod?prod.id:skuId,
+   boxes:Math.round(boxes*100)/100
+  });
+ }
+ return {rows,totalLines:lines.length-1};
+}
+function promoTargetSkus(p){
+ if(!p.params)return [];
+ if(p.mech==='loco')return p.params.trailer?[+p.params.trailer]:[];
+ if(p.mech==='steps'||p.mech==='novelty')return p.params.sku?[+p.params.sku]:[];
+ if(Array.isArray(p.params.skus))return p.params.skus.map(Number);
+ if(p.params.sku)return [+p.params.sku];
+ return [];
+}
+function recalcPnlFromSales(silent){
+ const log=S.salesLog||[];
+ if(!log.length){if(!silent)toast('Сначала загрузите выгрузку 1С с датами (CSV)');return 0;}
+ constDated=log.filter(r=>r.dt);
+ if(!constDated.length){if(!silent)toast('В выгрузке 1С нет столбца «Дата» — авторасчёт ДО/В АКЦИЮ/ПОСЛЕ невозможен');return 0;}
+ let updated=0;
+ S.promos.forEach(p=>{
+  const f=new Date(p.from+'T00:00:00');
+  const t=new Date(p.to+'T23:59:59');
+  if(isNaN(f)||isNaN(t))return;
+  const spanDays=Math.max(1,Math.round((t-f)/86400000)+1);
+  const bStart=addD(f,-spanDays),bEnd=addD(f,-1);
+  const aStart=addD(t,1),aEnd=addD(t,spanDays);
+  const inns=p.tag==='client'?(p.inn||'').split(',').map(x=>x.trim()).filter(Boolean):[];
+  const skus=p.tag==='product'?promoTargetSkus(p):[];
+  const match=r=>{
+   if(p.tag==='client')return inns.includes(r.inn);
+   if(skus.length&&r.sku)return skus.includes(+r.sku);
+   if(skus.length&&r.cat){
+    const cats=skus.map(id=>prodById(id)).filter(Boolean).map(x=>x.cat);
+    return cats.includes(r.cat);
+   }
+   return false;
+  };
+  let bBoxes=0,dBoxes=0,aBoxes=0,dRev=0,dCost=0;
+  constDated.forEach(r=>{
+   if(!match(r))return;
+   const rd=new Date(r.dt+'T12:00:00');
+   if(rd>=bStart&&rd<=bEnd)bBoxes+=r.boxes;
+   else if(rd>=f&&rd<=t){dBoxes+=r.boxes;dRev+=r.sum;dCost+=r.cost;}
+   else if(rd>=aStart&&rd<=aEnd)aBoxes+=r.boxes;
+  });
+  const pf=perfOf(p.id);
+  pf.before=Math.round(bBoxes);
+  pf.during=Math.round(dBoxes);
+  pf.after=Math.round(aBoxes);
+  pf.sold=Math.round(dBoxes);
+  pf.factRev=Math.round(dRev);
+  pf.factCost=Math.round(dCost);
+  pf.auto1c=true;
+  updated++;
+ });
+ saveState();
+ if(!silent)toast('P&L пересчитан из 1С по '+updated+' акциям');
+ return updated;
+}
+
+/* ============ ВКЛАДКА 1: КЛИЕНТЫ ============ */
+function doImport(txt,fname){
+ const parsed=parse1cRows(txt);
+ if(!parsed){toast('Нужны столбцы: ИНН и Сумма (можно: Контрагент, Категория, SKU, Коробок, Себестоимость, Дата)');return;}
+ const map={};
+ parsed.rows.forEach(r=>{
+  if(!map[r.inn])map[r.inn]={inn:r.inn,name:r.name,turnover60:0,cats:new Set(),lastDt:null};
+  map[r.inn].turnover60+=r.sum;
+  if(r.cat)map[r.inn].cats.add(r.cat);
+  if(r.dt){
+   const dt=new Date(r.dt+'T12:00:00');
+   if(!map[r.inn].lastDt||dt>map[r.inn].lastDt)map[r.inn].lastDt=dt;
+  }
+ });
+ const today=new Date();
+ const arr=Object.values(map).map(c=>({inn:c.inn,name:c.name,turnover60:Math.round(c.turnover60),avgOrder:Math.round(c.turnover60/2),lastOrderDays:c.lastDt?Math.max(0,Math.round((today-c.lastDt)/86400000)):null,cats:[...c.cats]}));
+ if(!arr.length){toast('Строки без ИНН — импорт прерван');return;}
+ S.clients=arr;
+ S.salesLog=parsed.rows;
+ const datedCount=parsed.rows.filter(r=>r.dt).length;
+ const pnlCnt=recalcPnlFromSales(true);
+ S.importMeta={file:fname||'1С',rows:parsed.totalLines,clients:arr.length,dated:datedCount,pnlUpdated:pnlCnt,date:new Date().toLocaleDateString('ru-RU')};
+ saveState();renderAll();
+ toast('Импортировано: '+arr.length+' контрагентов, '+parsed.rows.length+' строк продаж'+(pnlCnt?' · P&L обновлён ('+pnlCnt+' акций)':''));
+}
+function renderTab1(){
+ const el=document.getElementById('tab1');
+ const sorted=[...S.clients].sort((a,b)=>b.turnover60-a.turnover60);
+ let html='';
+ html+='<div class="kpi">'
+  +kpi('Контрагентов в базе',S.clients.length)
+  +kpi('Активных акций',S.promos.filter(p=>p.active).length)
+  +kpi('Спринт',dstr(sprintStart())+' – '+dstr(addD(sprintStart(),13)))
+  +kpi('Источник данных',S.importMeta?S.importMeta.file:'Демо-база')+'</div>';
+ html+='<div class="card"><h2>Импорт выгрузки продаж из 1С (Excel/CSV)</h2>'
+  +'<p class="hint">Ожидаемые столбцы: ИНН · Контрагент · Категория · SKU (необяз.) · Коробок (необяз.) · Сумма · Себестоимость · Дата. Разделитель ; или запятая, кодировка UTF-8/CP1251. При наличии столбца «Дата» система автоматически рассчитает факт ДО / В АКЦИЮ / ПОСЛЕ на вкладке «4. Экономика и P&L».</p>'
+  +'<div class="row"><div class="nogrow"><label>Загрузить файл выгрузки 1С</label><input type="file" id="csvFile" accept=".csv,.txt" onchange="onImportFile(event)"></div>'
+  +'<div class="nogrow" style="padding-top:20px"><button class="btn btn-g" onclick="downloadTemplate()">⬇ Шаблон CSV</button></div>'
+  +'<div class="nogrow" style="padding-top:20px"><button class="btn btn-g" onclick="loadDemo1cPnl()">⚡ Загрузить демо-выгрузку 1С для P&L</button></div></div>'
+  +(S.importMeta?'<div class="alert a-ok show" style="display:block">Загружено «'+esc(S.importMeta.file)+'»: '+S.importMeta.rows+' строк, '+S.importMeta.clients+' контрагентов'+(S.importMeta.dated?' · строк с датой: '+S.importMeta.dated+', пересчитано акций в P&L: '+(S.importMeta.pnlUpdated||0):'')+'.</div>':'')
+  +'</div>';
+ html+='<div class="card"><h2>RFM-сегментация (по правилам статусов портала)</h2>'
+  +'<p class="hint">Статусы: Серебряный ≥ 300 000 ₽ (3%) · Золотой ≥ 800 000 ₽ (5%) · VIP ≥ 1 500 000 ₽ (8%). Порог «≤25% до апгрейда» — триггер механики «Дожми до статуса».</p>'
+  +'<div style="overflow-x:auto"><table><thead><tr><th>Контрагент</th><th>ИНН</th><th>Оборот 60 дн.</th><th>Статус</th><th>Добор до следующего</th><th>Категорий</th><th>Последняя отгрузка</th><th>Сегмент</th></tr></thead><tbody>';
+ sorted.forEach(c=>{
+  const t=tierOf(c.turnover60);const gap=gapToNext(c.turnover60);const seg=segmentOf(c);
+  html+='<tr><td>'+esc(c.name)+'</td><td class="mono">'+c.inn+'</td><td class="num">'+fmt(c.turnover60)+'</td>'
+   +'<td><span class="tag t-info">'+t.name+' · '+t.pct+'%</span></td>'
+   +'<td class="num">'+(gap===null?'максимум':fmt(gap)+(gap<=t.min*0.25?' ⚡':''))+'</td>'
+   +'<td class="num">'+c.cats.length+'</td>'
+   +'<td>'+(c.lastOrderDays===null?'—':c.lastOrderDays+' дн. назад')+'</td>'
+   +'<td><span class="badge-seg s-'+seg+'">'+SEG_LABEL[seg]+'</span></td></tr>';
+ });
+ html+='</tbody></table></div></div>';
+ /* Конструктор механик */
+ const cOpts=S.clients.map(c=>'<option value="'+c.inn+'">'+esc(c.name)+' — '+c.inn+'</option>').join('');
+ const pOpts=products.map(p=>'<option value="'+p.id+'">'+p.id+' · '+esc(p.name)+' ('+p.weight+')</option>').join('');
+ html+='<div class="card"><h2>Конструктор клиентских механик (на 14 дней)</h2>';
+ html+='<div class="grid2"><div class="mech-card"><b>'+MECH.upgrade.label+'</b><p class="hint">'+MECH.upgrade.desc+'</p>'
+  +'<label>Контрагент</label><select id="up_cli">'+cOpts+'</select>'
+  +'<label>Целевой статус</label><select id="up_tier"><option value="1">Серебряный (+3%)</option><option value="2">Золотой (+5%)</option><option value="3">VIP (+8%)</option></select>'
+  +'<label>Режим стыковки</label><select id="up_stack"><option value="max">Применять наибольшую скидку</option><option value="sum_capped">Суммировать, но не выше потолка маржи</option></select>'
+  +'<button class="btn btn-p" style="margin-top:10px" onclick="mkUpgrade()">Создать акцию</button></div>';
+ html+='<div class="mech-card"><b>'+MECH.cross.label+'</b><p class="hint">'+MECH.cross.desc+'</p>'
+  +'<label>Контрагент</label><select id="cr_cli">'+cOpts+'</select>'
+  +'<label>SKU 3-й категории (1 коробка по спеццене)</label><select id="cr_sku">'+pOpts+'</select>'
+  +'<label>Скидка на эту коробку, %</label><input type="number" id="cr_pct" value="7" min="0" max="25">'
+  +'<label>Режим стыковки</label><select id="cr_stack"><option value="max">Применять наибольшую скидку</option><option value="sum_capped">Суммировать, но не выше потолка маржи</option></select>'
+  +'<button class="btn btn-p" style="margin-top:10px" onclick="mkCross()">Создать акцию</button></div>';
+ html+='<div class="mech-card"><b>'+MECH.sleep.label+'</b><p class="hint">'+MECH.sleep.desc+'</p>'
+  +'<label>Контрагент (или несколько через Ctrl)</label><select id="sl_cli" multiple size="4">'+cOpts+'</select>'
+  +'<label>Временный минимум заказа, ₽</label><input type="number" id="sl_min" value="70000" step="5000">'
+  +'<button class="btn btn-p" style="margin-top:10px" onclick="mkSleep()">Создать акцию</button></div>';
+ html+='<div class="mech-card"><b>'+MECH.deposit.label+'</b><p class="hint">'+MECH.deposit.desc+'</p>'
+  +'<label>Контрагент</label><select id="dp_cli">'+cOpts+'</select>'
+  +'<label>Бонус депозита на 14 дней, %</label><select id="dp_pct"><option value="3">+3%</option><option value="4">+4%</option></select>'
+  +'<label>Режим стыковки</label><select id="dp_stack"><option value="max">Применять наибольшую скидку</option><option value="sum_capped">Суммировать, но не выше потолка маржи</option></select>'
+  +'<button class="btn btn-p" style="margin-top:10px" onclick="mkDeposit()">Создать акцию</button></div></div>';
+ html+='<div class="row"><div class="nogrow" style="min-width:200px"><label>Старт акции</label><input type="date" id="cli_from" value="'+iso(sprintStart())+'"></div>'
+  +'<div class="nogrow" style="min-width:200px"><label>Окончание (14 дн.)</label><input type="date" id="cli_to" value="'+iso(addD(sprintStart(),13))+'"></div></div>';
+ html+='</div>';
+ /* Список клиентских акций */
+ const cp=S.promos.filter(p=>p.tag==='client');
+ html+='<div class="card"><h2>Активные клиентские акции ('+cp.length+')</h2>';
+ if(!cp.length)html+='<p class="hint">Пока ни одной. Создайте механику выше — правило уйдет в Supabase на вкладке 5.</p>';
+ else{html+='<div style="overflow-x:auto"><table><thead><tr><th>Акция</th><th>ИНН / сегмент</th><th>Период</th><th>Стыковка</th><th>Правило</th><th></th></tr></thead><tbody>';
+ cp.forEach(p=>{html+='<tr><td><b>'+esc(p.name)+'</b></td><td class="mono">'+(p.inn||'—')+'</td><td>'+p.from+' → '+p.to+'</td><td>'+(p.stacking==='max'?'Наибольшая скидка':'Сумма ≤ потолка')+'</td><td class="mono" style="font-size:11.5px">'+esc(p.ruleStr||'')+'</td><td><button class="btn btn-g btn-sm" onclick="delPromo(\''+p.id+'\')">✕</button></td></tr>';});
+ html+='</tbody></table></div>';}
+ html+='</div>';
+ el.innerHTML=html;
+}
+function kpi(l,v){return '<div class="item"><div class="l">'+l+'</div><div class="v">'+v+'</div></div>';}
+function onImportFile(ev){
+ const f=ev.target.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=e=>{
+  const utf=e.target.result;
+  const r2=new FileReader();
+  r2.onload=e2=>{
+   const cp=e2.target.result;
+   const score=t=>((t.match(/[а-яА-ЯёЁ]/g)||[]).length)||0;
+   doImport(score(cp)>score(utf)?cp:utf,f.name);
+  };
+  r2.readAsText(f,'windows-1251');
+ };
+ r.readAsText(f,'utf-8');
+}
+function downloadTemplate(){
+ const st=sprintStart();
+ const dBefore=iso(addD(st,-7));
+ const dDuring=iso(addD(st,2));
+ const dAfter=iso(addD(st,16));
+ const csv='ИНН;Контрагент;Категория;SKU;Коробок;Сумма;Себестоимость;Дата\n'
+  +'7712345678;ООО «СеверРыбТорг»;Икра (ж/б);4;10;260400;166050;'+dBefore+'\n'
+  +'7712345678;ООО «СеверРыбТорг»;Икра (ж/б);4;16;374976;265680;'+dDuring+'\n'
+  +'7712345678;ООО «СеверРыбТорг»;Икра (ж/б);4;14;364560;232470;'+dAfter+'\n'
+  +'7723456789;ТД «Деликатес Маркет»;Пресервы;47;25;88000;66000;'+dDuring+'\n';
+ dlFile(csv,'ohm_template_pnl.csv','text/csv');toast('Шаблон 1С с колонками SKU, Коробок и Дата скачан');
+}
+function loadDemo1cPnl(){
+ const st=sprintStart();
+ const dB=iso(addD(st,-5)),dD=iso(addD(st,3)),dA=iso(addD(st,17));
+ const rows=['ИНН;Контрагент;Категория;SKU;Коробок;Сумма;Себестоимость;Дата'];
+ S.clients.forEach((c,idx)=>{
+  const sku=products[(idx*3)%products.length];
+  const bBox=6+idx*2;
+  const dBox=Math.round(bBox*1.45);
+  const aBox=idx%2===0?Math.round(bBox*0.95):Math.round(bBox*0.55);
+  const unitP=sku.vat;
+  rows.push([c.inn,c.name,sku.cat,sku.id,bBox,Math.round(bBox*sku.pack*unitP),Math.round(bBox*sku.pack*sku.cost),dB].join(';'));
+  rows.push([c.inn,c.name,sku.cat,sku.id,dBox,Math.round(dBox*sku.pack*unitP*0.93),Math.round(dBox*sku.pack*sku.cost),dD].join(';'));
+  rows.push([c.inn,c.name,sku.cat,sku.id,aBox,Math.round(aBox*sku.pack*unitP),Math.round(aBox*sku.pack*sku.cost),dA].join(';'));
+ });
+ products.slice(0,15).forEach((sku,idx)=>{
+  const c=S.clients[idx%S.clients.length];
+  const bBox=8+idx;
+  const dBox=Math.round(bBox*1.5);
+  const aBox=idx%3===0?Math.round(bBox*0.6):Math.round(bBox*0.92);
+  rows.push([c.inn,c.name,sku.cat,sku.id,bBox,Math.round(bBox*sku.pack*sku.vat),Math.round(bBox*sku.pack*sku.cost),dB].join(';'));
+  rows.push([c.inn,c.name,sku.cat,sku.id,dBox,Math.round(dBox*sku.pack*sku.vat*0.92),Math.round(dBox*sku.pack*sku.cost),dD].join(';'));
+  rows.push([c.inn,c.name,sku.cat,sku.id,aBox,Math.round(aBox*sku.pack*sku.vat),Math.round(aBox*sku.pack*sku.cost),dA].join(';'));
+ });
+ doImport(rows.join('\n'),'demo_1c_sales_periods.csv');
+}
+function dlFile(content,name,mime){
+ const blob=new Blob(['\ufeff'+content],{type:mime+';charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);
+}
+function delPromo(id){S.promos=S.promos.filter(p=>p.id!==id);delete S.perf[id];saveState();renderAll();toast('Акция удалена');}
+
+function mkUpgrade(){
+ const inn=document.getElementById('up_cli').value;
+ const c=S.clients.find(x=>x.inn===inn);const ti=+document.getElementById('up_tier').value;
+ const target=TIERS[ti];const gap=gapToNext(c.turnover60);
+ addPromo({name:'Дожми до статуса · '+c.name,tag:'client',mech:'upgrade',inn:inn,
+  stacking:document.getElementById('up_stack').value,
+  params:{target_tier:target.name,target_pct:target.pct,gap:Math.max(0,gap)},
+  ruleStr:'tier_boost: ИНН '+inn+' → «'+target.name+'» авансом при доборе '+fmt(Math.max(0,gap||0))+' в корзине',
+  from:document.getElementById('cli_from').value,to:document.getElementById('cli_to').value});
+}
+function mkCross(){
+ const inn=document.getElementById('cr_cli').value;
+ const sku=prodById(document.getElementById('cr_sku').value);
+ addPromo({name:'Кросс-бустер · '+sku.name,tag:'client',mech:'cross',inn:inn,
+  stacking:document.getElementById('cr_stack').value,
+  params:{sku:sku.id,cat:sku.cat,pct:+document.getElementById('cr_pct').value,quota_boxes:1},
+  ruleStr:'cross_cat: ИНН '+inn+' · SKU '+sku.id+' (1 кор.) −'+document.getElementById('cr_pct').value+'%',
+  from:document.getElementById('cli_from').value,to:document.getElementById('cli_to').value});
+}
+function mkSleep(){
+ const sel=[...document.getElementById('sl_cli').selectedOptions].map(o=>o.value);
+ if(!sel.length){toast('Выберите хотя бы одного контрагента');return;}
+ const min=+document.getElementById('sl_min').value;
+ addPromo({name:'Мягкий возврат спящих · мин. заказ '+fmt(min),tag:'client',mech:'sleep',inn:sel.join(','),
+  stacking:'max',params:{min_order:min},
+  ruleStr:'min_order_override: ИНН '+sel.join(',')+' → '+fmt(min)+' (вместо '+fmt(MIN_ORDER_STD)+')',
+  from:document.getElementById('cli_from').value,to:document.getElementById('cli_to').value});
+}
+function mkDeposit(){
+ const inn=document.getElementById('dp_cli').value;
+ const pct=+document.getElementById('dp_pct').value;
+ addPromo({name:'Депозитный кэшбэк +'+pct+'% · ИНН '+inn,tag:'client',mech:'deposit',inn:inn,
+  stacking:document.getElementById('dp_stack').value,
+  params:{deposit_pct:pct},
+  ruleStr:'deposit_boost: ИНН '+inn+' · бонус депозита +'+pct+'% на 14 дн.',
+  from:document.getElementById('cli_from').value,to:document.getElementById('cli_to').value});
+}
+
+/* ============ ВКЛАДКА 2: ТОВАРНЫЕ АКЦИИ ============ */
+function renderTab2(){
+ const el=document.getElementById('tab2');
+ let html='';
+ html+='<div class="card"><h2>Конструктор товарных механик по SKU прайса</h2>';
+ html+='<div class="grid2"><div class="mech-card"><b>'+MECH.bundle.label+'</b><p class="hint">'+MECH.bundle.desc+'</p>'
+  +'<label>SKU 1 (первая категория)</label><select id="bd_s1">'+prodOpts()+'</select>'
+  +'<label>SKU 2 (вторая категория)</label><select id="bd_s2">'+prodOpts()+'</select>'
+  +'<label>SKU 3 (третья категория)</label><select id="bd_s3">'+prodOpts()+'</select>'
+  +'<label>Пакетная скидка, %</label><input type="number" id="bd_pct" value="6" min="0" max="20">'
+  +'<label>Режим стыковки</label><select id="bd_stack"><option value="max">Применять наибольшую скидку</option><option value="sum_capped">Суммировать, но не выше потолка маржи</option></select>'
+  +'<button class="btn btn-p" style="margin-top:10px" onclick="mkBundle()">Создать акцию</button></div>';
+ html+='<div class="mech-card"><b>'+MECH.novelty.label+'</b><p class="hint">'+MECH.novelty.desc+'</p>'
+  +'<label>SKU новинки</label><select id="nv_sku">'+prodOpts()+'</select>'
+  +'<label>Скидка на новинку, %</label><input type="number" id="nv_pct" value="10" min="0" max="25">'
+  +'<label>Квота коробок по спеццене</label><select id="nv_q"><option value="1">1 коробка</option><option value="2" selected>2 коробки</option></select>'
+  +'<label>Режим стыковки</label><select id="nv_stack"><option value="max">Применять наибольшую скидку</option><option value="sum_capped">Суммировать, но не выше потолка маржи</option></select>'
+  +'<button class="btn btn-p" style="margin-top:10px" onclick="mkNovelty()">Создать акцию</button></div>';
+ html+='<div class="mech-card"><b>'+MECH.loco.label+'</b><p class="hint">'+MECH.loco.desc+'</p>'
+  +'<label>SKU-локомотив (ходовая икра)</label><select id="lc_hit">'+prodOpts()+'</select>'
+  +'<label>Прицепной SKU (пресервы/гастрономия)</label><select id="lc_tr">'+prodOpts()+'</select>'
+  +'<label>Скидка на прицепной SKU, %</label><input type="number" id="lc_pct" value="12" min="0" max="25">'
+  +'<label>Режим стыковки</label><select id="lc_stack"><option value="max">Применять наибольшую скидку</option><option value="sum_capped">Суммировать, но не выше потолка маржи</option></select>'
+  +'<button class="btn btn-p" style="margin-top:10px" onclick="mkLoco()">Создать акцию</button></div>';
+ html+='<div class="mech-card"><b>'+MECH.steps.label+'</b><p class="hint">'+MECH.steps.desc+'</p>'
+  +'<label>SKU</label><select id="st_sku">'+prodOpts()+'</select>'
+  +'<label>Ступень 1: от N коробок → %</label><div style="display:flex;gap:8px"><input type="number" id="st_q1" value="5" style="width:80px"><input type="number" id="st_p1" value="3" style="width:80px"></div>'
+  +'<label>Ступень 2: от N коробок → %</label><div style="display:flex;gap:8px"><input type="number" id="st_q2" value="10" style="width:80px"><input type="number" id="st_p2" value="6" style="width:80px"></div>'
+  +'<label>Режим стыковки</label><select id="st_stack"><option value="max">Применять наибольшую скидку</option><option value="sum_capped">Суммировать, но не выше потолка маржи</option></select>'
+  +'<button class="btn btn-p" style="margin-top:10px" onclick="mkSteps()">Создать акцию</button></div></div>';
+ html+='<div class="row"><div class="nogrow" style="min-width:200px"><label>Старт акции</label><input type="date" id="pr_from" value="'+iso(sprintStart())+'"></div>'
+  +'<div class="nogrow" style="min-width:200px"><label>Окончание (14 дн.)</label><input type="date" id="pr_to" value="'+iso(addD(sprintStart(),13))+'"></div></div></div>';
+ const pp=S.promos.filter(p=>p.tag==='product');
+ html+='<div class="card"><h2>Активные товарные акции ('+pp.length+')</h2>';
+ if(!pp.length)html+='<p class="hint">Пока ни одной товарной акции.</p>';
+ else{html+='<div style="overflow-x:auto"><table><thead><tr><th>Акция</th><th>SKU</th><th>Период</th><th>Стыковка</th><th>Правило</th><th></th></tr></thead><tbody>';
+ pp.forEach(p=>{html+='<tr><td><b>'+esc(p.name)+'</b></td><td>'+(p.skuNames||'—')+'</td><td>'+p.from+' → '+p.to+'</td><td>'+(p.stacking==='max'?'Наибольшая скидка':'Сумма ≤ потолка')+'</td><td class="mono" style="font-size:11.5px">'+esc(p.ruleStr||'')+'</td><td><button class="btn btn-g btn-sm" onclick="delPromo(\''+p.id+'\')">✕</button></td></tr>';});
+ html+='</tbody></table></div>';}
+ html+='</div>';
+ /* Калькулятор маржи */
+ html+='<div class="card"><h2>Калькулятор маржи (Арбитр: защита от каннибализации)</h2>'
+  +'<div class="row">'
+  +'<div><label>SKU</label><select id="mc_sku" onchange="onMcSkuChange()">'+prodOpts()+'</select></div>'
+  +'<div><label>Коробок</label><input type="number" id="mc_qty" value="5" min="1" onchange="renderMarginCalc()"></div>'
+  +'<div><label>Промо-скидка, %</label><input type="number" id="mc_pct" value="8" min="0" max="30" onchange="renderMarginCalc()"></div>'
+  +'<div><label>Статус целевого контрагента</label><select id="mc_tier" onchange="renderMarginCalc()"><option value="0">Базовый 0%</option><option value="3">Серебряный 3%</option><option value="5">Золотой 5%</option><option value="8">VIP 8%</option></select></div>'
+  +'<div><label>Режим стыковки</label><select id="mc_stack" onchange="renderMarginCalc()"><option value="max">Наибольшая скидка</option><option value="sum_capped">Сумма ≤ потолка</option></select></div>'
+  +'<div><label>Себестоимость, ₽/ед.</label><input type="number" id="mc_cost" onchange="updateCost(this.value)" value="'+prodById(products[0].id).cost+'"></div>'
+  +'<div><label>Потолок дисконта, %</label><input type="number" id="mc_cap" value="'+S.settings.cap+'" onchange="S.settings.cap=+this.value;saveState();renderMarginCalc()"></div>'
+  +'<div><label>Мин. валовая рентабельность, %</label><input type="number" id="mc_floor" value="'+S.settings.marginFloor+'" onchange="S.settings.marginFloor=+this.value;saveState();renderMarginCalc()"></div>'
+  +'</div><div id="mc_out"></div></div>';
+ el.innerHTML=html;
+ if(S._mcSku){document.getElementById('mc_sku').value=S._mcSku;}
+ renderMarginCalc();
+}
+function prodOpts(){return products.map(p=>'<option value="'+p.id+'">'+p.id+' · '+esc(p.name)+' ('+p.weight+')</option>').join('');}
+function selSku(id){return prodById(id)||products[0];}
+function updateCost(v){const sku=selSku(document.getElementById('mc_sku').value);sku.cost=+v||0;renderMarginCalc();}
+function onMcSkuChange(){S._mcSku=document.getElementById('mc_sku').value;document.getElementById('mc_cost').value=selSku(S._mcSku).cost;renderMarginCalc();}
+function calcMargin(sku,qty,promoPct,statusPct,stack,cap,floor){
+ const price=priceOf(sku);
+ let disc;
+ if(stack==='max')disc=Math.max(promoPct,statusPct);
+ else disc=Math.min(promoPct+statusPct,cap);
+ let verdict='ok';
+ const maxDisc=1-(sku.cost/(price*(1-floor/100)));
+ let pct=Math.min(disc,100*maxDisc);
+ if(pct<disc-0.001){verdict='clamped';}
+ const finalP=price*(1-pct/100);
+ const units=qty*sku.pack;
+ const rev=finalP*units;
+ const margin=(finalP-sku.cost)*units;
+ const marginPct=finalP>0?100*(finalP-sku.cost)/finalP:0;
+ return {price,disc,pct,finalP,units,rev,margin,marginPct,verdict};
+}
+function renderMarginCalc(){
+ const sku=selSku(document.getElementById('mc_sku').value);
+ const qty=Math.max(1,+document.getElementById('mc_qty').value||1);
+ const promoPct=+document.getElementById('mc_pct').value||0;
+ const statusPct=+document.getElementById('mc_tier').value||0;
+ const stack=document.getElementById('mc_stack').value;
+ const cap=+document.getElementById('mc_cap').value||S.settings.cap;
+ const floor=+document.getElementById('mc_floor').value||S.settings.marginFloor;
+ const r=calcMargin(sku,qty,promoPct,statusPct,stack,cap,floor);
+ let msg;
+ if(r.verdict==='clamped')msg='<div class="alert a-warn show" style="display:block">⚖ Арбитр сработал: суммарный дисконт '+pct(r.disc)+' нарушает минимальную рентабельность '+floor+'%. Скидка автоматически урезана до '+pct(r.pct)+'.</div>';
+ else msg='<div class="alert a-ok show" style="display:block">✓ Режим стыковки: '+(stack==='max'?'наибольшая из скидок':'сумма ≤ потолка '+cap+'%')+'. Итоговый дисконт '+pct(r.pct)+' — маржа в норме (≥ '+floor+'%).</div>';
+ document.getElementById('mc_out').innerHTML=msg
+  +'<table><thead><tr><th>Цена прайса (прим.)</th><th>Скидка</th><th>Цена после скидки</th><th>Выручка ('+qty+' кор. × '+sku.pack+' ед.)</th><th>Валовая маржа ₽</th><th>Маржа %</th></tr></thead><tbody><tr>'
+  +'<td class="num">'+fmt(r.price)+'/ед.</td><td class="num">'+pct(r.pct)+'</td><td class="num">'+fmt(r.finalP)+'/ед.</td>'
+  +'<td class="num">'+fmt(r.rev)+'</td><td class="num" style="color:'+(r.margin>0?'var(--success)':'var(--accent)')+'"><b>'+fmt(r.margin)+'</b></td>'
+  +'<td class="num"><b>'+pct(r.marginPct)+'</b></td></tr></tbody></table>'
+  +'<p class="hint">В заказе: '+qty+' коробок по '+sku.pack+' ед. = '+r.units.toLocaleString('ru-RU')+' ед. Себестоимость '+fmt(sku.cost)+'/ед. (из 1С/демо, редактируется).</p>';
+}
+function mkBundle(){
+ const s1=selSku(document.getElementById('bd_s1').value),s2=selSku(document.getElementById('bd_s2').value),s3=selSku(document.getElementById('bd_s3').value);
+ if(new Set([s1.id,s2.id,s3.id]).size<3){toast('Выберите 3 разных SKU');return;}
+ const pct=+document.getElementById('bd_pct').value;
+ addPromo({name:'Сет: '+s1.cat+' + '+s2.cat+' + '+s3.cat,tag:'product',mech:'bundle',
+  skus:[s1.id,s2.id,s3.id],skuNames:s1.id+', '+s2.id+', '+s3.id,
+  stacking:document.getElementById('bd_stack').value,params:{skus:[s1.id,s2.id,s3.id],pct:pct},
+  ruleStr:'bundle: SKU ['+s1.id+','+s2.id+','+s3.id+'] в корзине → −'+pct+'% на все три',
+  from:document.getElementById('pr_from').value,to:document.getElementById('pr_to').value});
+}
+function mkNovelty(){
+ const sku=selSku(document.getElementById('nv_sku').value);
+ const pct=+document.getElementById('nv_pct').value,q=+document.getElementById('nv_q').value;
+ addPromo({name:'Новинка со скидкой · '+sku.name,tag:'product',mech:'novelty',
+  skus:[sku.id],skuNames:''+sku.id,
+  stacking:document.getElementById('nv_stack').value,params:{sku:sku.id,pct:pct,quota:q},
+  ruleStr:'novelty_quota: SKU '+sku.id+' −'+pct+'% на первые '+q+' кор. (дальше — прайс)',
+  from:document.getElementById('pr_from').value,to:document.getElementById('pr_to').value});
+}
+function mkLoco(){
+ const hit=selSku(document.getElementById('lc_hit').value),tr=selSku(document.getElementById('lc_tr').value);
+ const pct=+document.getElementById('lc_pct').value;
+ addPromo({name:'Паровоз: '+hit.name.split(',')[0]+' + '+tr.name.split(',')[0],tag:'product',mech:'loco',
+  skus:[hit.id,tr.id],skuNames:hit.id+' + '+tr.id,
+  stacking:document.getElementById('lc_stack').value,params:{hit:hit.id,trailer:tr.id,pct:pct},
+  ruleStr:'loco: если в корзине SKU '+hit.id+' → на SKU '+tr.id+' −'+pct+'%',
+  from:document.getElementById('pr_from').value,to:document.getElementById('pr_to').value});
+}
+function mkSteps(){
+ const sku=selSku(document.getElementById('st_sku').value);
+ const steps=[{q:+document.getElementById('st_q1').value,p:+document.getElementById('st_p1').value},{q:+document.getElementById('st_q2').value,p:+document.getElementById('st_p2').value}];
+ addPromo({name:'Ступенчатый объем · '+sku.name,tag:'product',mech:'steps',
+  skus:[sku.id],skuNames:''+sku.id,
+  stacking:document.getElementById('st_stack').value,params:{sku:sku.id,steps:steps},
+  ruleStr:'volume_steps: SKU '+sku.id+' — от '+steps[0].q+' кор. −'+steps[0].p+'%, от '+steps[1].q+' кор. −'+steps[1].p+'%',
+  from:document.getElementById('pr_from').value,to:document.getElementById('pr_to').value});
+}
+
+/* ============ ВКЛАДКА 3: КАЛЕНДАРЬ ============ */
+function renderTab3(){
+ const el=document.getElementById('tab3');
+ const start=sprintStart();
+ const days=[...Array(28)].map((_,i)=>addD(start,i));
+ let html='<div class="card"><h2>График активности на месяц — два 14-дневных спринта</h2>'
+  +'<p class="hint">Спринт 1: '+dstr(days[0])+' – '+dstr(days[13])+' · Спринт 2: '+dstr(days[14])+' – '+dstr(days[27])+'. Красная рамка = пересечение периодов (проверьте нагрузку на склад в Люберцах и риск суммирования скидок).</p>';
+ const pr=S.promos;
+ html+='<div style="overflow-x:auto"><table class="cal"><thead><tr><th style="width:230px">Акция</th><th class="wk" colspan="14">Спринт 1</th><th class="wk" colspan="14">Спринт 2</th></tr></thead><tbody>';
+ if(!pr.length)html+='<tr><td colspan="29" style="text-align:center;color:var(--muted);padding:20px">Нет акций — создайте их на вкладках 1 и 2.</td></tr>';
+ pr.forEach(p=>{
+  const f=new Date(p.from),t=new Date(p.to);
+  let cells='';
+  days.forEach(d=>{
+   const on=d>=f&&d<=t;
+   cells+='<td class="'+((d.getDay()===0)?'off':'')+(on&&pConflicts(p)?' conflict':'')+'">'+(on?'<div class="bar '+(p.tag==='client'?'c':'p')+'">'+esc(p.name)+'</div>':'')+'</td>';
+  });
+  html+='<tr><td class="row-lbl"><span class="tag '+(p.tag==='client'?'t-cli':'t-prod')+'">'+(p.tag==='client'?'Клиент':'Товар')+'</span> '+esc(p.name)+'</td>'+cells+'</tr>';
+ });
+ html+='</tbody></table></div>';
+ html+='<h3>Контроль пересечений</h3>';
+ const conf=[];
+ for(let i=0;i<pr.length;i++)for(let j=i+1;j<pr.length;j++){
+  const a=pr[i],b=pr[j];
+  if(new Date(a.from)<=new Date(b.to)&&new Date(b.from)<=new Date(a.to)){
+   conf.push({a,b});
+  }
+ }
+ if(!conf.length)html+='<div class="alert a-ok show" style="display:block">✓ Пересечений нет: склад Люберец не перегружается, наложение скидок на один ИНН не обнаружено.</div>';
+ else{
+  html+='<div class="alert a-warn show" style="display:block"><b>'+conf.length+' пересечение(й):</b><ul style="margin:6px 0 0 16px">';
+  conf.forEach(x=>{html+='<li>«'+esc(x.a.name)+'» ∩ «'+esc(x.b.name)+'» ('+x.a.from+'…'+x.a.to+' / '+x.b.from+'…'+x.b.to+')'+(x.a.tag===x.b.tag?' — одинаковый тип механик: проверьте стыковку скидок.':' — клиентская + товарная: Арбитр маржи ограничит сумму.')+'</li>';});
+  html+='</ul></div>';
+ }
+ /* Рассылки */
+ html+='<h3>Даты рассылок в TG / MAX</h3><div style="overflow-x:auto"><table><thead><tr><th>Акция</th><th>Рассылка #1 (старт)</th><th>Рассылка #2 (напоминание)</th><th>Канал</th><th>Получателей</th></tr></thead><tbody>';
+ pr.forEach(p=>{
+  const f=new Date(p.from);
+  const r1=iso(addD(f,-1)),r2=iso(addD(f,7));
+  const aud=p.tag==='client'?1:Math.max(1,S.clients.length-2);
+  html+='<tr><td>'+esc(p.name)+'</td><td>'+r1+' (за 1 дн. до старта)</td><td>'+r2+' (середина спринта)</td><td>TG + MAX</td><td class="num">'+aud+'</td></tr>';
+ });
+ html+='</tbody></table></div></div>';
+ el.innerHTML=html;
+}
+function pConflicts(p){
+ const f=new Date(p.from),t=new Date(p.to);
+ return S.promos.some(q=>{if(q.id===p.id)return false;const qf=new Date(q.from),qt=new Date(q.to);return f<=qt&&qf<=t;});
+}
+
+/* ============ ВКЛАДКА 4: P&L ============ */
+function perfOf(id){if(!S.perf[id])S.perf[id]={before:0,during:0,after:0,sold:0};return S.perf[id];}
+function renderTab4(){
+ const el=document.getElementById('tab4');
+ const pr=S.promos;
+ let totRev=0,totDisc=0,totMargin=0,totSold=0,growth=0,collapse=0;
+ let html='<div class="card"><h2>Экономика и P&L месяца (сводка по выгрузкам из 1С)</h2>';
+ const logCnt=(S.salesLog||[]).length;
+ html+='<div class="row" style="margin-bottom:12px">'
+  +'<div class="nogrow"><button class="btn btn-p" onclick="recalcPnlFromSales(false);renderTab4();">🔄 Пересчитать P&L из выгрузки 1С'+(logCnt?' ('+logCnt+' строк)':'')+'</button></div>'
+  +'<div class="nogrow"><button class="btn btn-g" onclick="loadDemo1cPnl()">⚡ Загрузить демо-выгрузку 1С</button></div>'
+  +'<div class="nogrow"><button class="btn btn-g" onclick="downloadTemplate()">⬇ Шаблон CSV 1С</button></div></div>';
+ if(!pr.length){html+='<p class="hint">Нет акций для оценки. Создайте механики на вкладках 1–2 — по каждой появится строка с фактом, которая автоматически заполнится из выгрузки 1С (или вручную).</p>';el.innerHTML=html+'</div>';return;}
+ html+='<p class="hint">Продажи ДО / В АКЦИЮ / ПОСЛЕ (коробок за период акции) заполняются автоматически из выгрузки 1С с датами или корректируются вручную. Индикатор качества: ПОСЛЕ ≥ 85% от ДО → «Рост полки», иначе «Схлопывание (закупка впрок)».</p>';
+ html+='<div style="overflow-x:auto"><table><thead><tr>'
+  +'<th>Акция</th><th>Механика</th><th>Метка</th><th>SKU / Сегмент</th><th>Источник</th><th>Продано (кор.)</th>'
+  +'<th>Выручка, ₽</th><th>Скидка ₽ / %</th><th>Маржа ₽ / %</th><th>ДО (кор.)</th><th>В АКЦИЮ (кор.)</th><th>ПОСЛЕ (кор.)</th><th>Качество</th><th></th>'
+  +'</tr></thead><tbody>';
+ pr.forEach(p=>{
+  const pf=perfOf(p.id);
+  let skus=promoTargetSkus(p);
+  const prods=skus.map(prodById).filter(Boolean);
+  let rev=0,disc=0,margin=0;
+  if(pf.auto1c&&pf.factRev>0){
+   rev=pf.factRev;
+   const pctEff=(p.params&&p.params.pct)||(p.mech==='deposit'?(p.params.deposit_pct-DEPOSIT_STD):(p.mech==='upgrade'?(p.params.target_pct||TIERS[tierIdx(300000)+1].pct):5));
+   disc=pctEff>0&&pctEff<100?(rev*pctEff/(100-pctEff)):0;
+   margin=pf.factCost>0?(rev-pf.factCost):((rev-disc)*0.22);
+  }else if(p.tag==='product'&&prods.length){
+   const boxesPerSku=pf.sold>0?(pf.sold/prods.length):0;
+   if(boxesPerSku>0){
+    prods.forEach(s=>{
+     let promoPct=p.params.pct!==undefined?p.params.pct:0;
+     if(p.mech==='steps'&&Array.isArray(p.params.steps)){
+      p.params.steps.forEach(st=>{if(boxesPerSku>=st.q)promoPct=st.p;});
+     }
+     const r=calcMargin(s,boxesPerSku,promoPct,0,p.stacking,S.settings.cap,S.settings.marginFloor);
+     rev+=r.rev;disc+=(r.price*r.units-r.rev);margin+=r.margin;
+    });
+   }
+  }else{
+   const boxes=pf.sold>0?pf.sold:pf.during;
+   const base=boxes*28000;
+   const pctEff=(p.params&&p.params.pct)||(p.mech==='deposit'?(p.params.deposit_pct-DEPOSIT_STD):(p.mech==='upgrade'?(p.params.target_pct||TIERS[tierIdx(300000)+1].pct):5));
+   rev=base;disc=base*pctEff/100/(1-pctEff/100);
+   margin=(base-disc)*0.22;
+  }
+  totRev+=rev;totDisc+=disc;totMargin+=margin;totSold+=pf.sold;
+  const q=pf.before>0?pf.after/pf.before:1;
+  const qual=q>=0.85?'<span class="tag t-ok">Рост полки (удержание)</span>':'<span class="tag t-warn">Схлопывание (впрок)</span>';
+  if(pf.before>0){if(q>=0.85)growth++;else collapse++;}
+  const srcTag=pf.auto1c?'<span class="tag t-ok">1С авто</span>':'<span class="tag t-info">ручной</span>';
+  html+='<tr><td><b>'+esc(p.name)+'</b></td><td>'+MECH[p.mech].label+'</td>'
+   +'<td><span class="tag '+(p.tag==='client'?'t-cli':'t-prod')+'">'+(p.tag==='client'?'Клиент':'Товар')+'</span></td>'
+   +'<td style="font-size:12px">'+esc(p.tag==='client'?(p.inn||'—'):(p.skuNames||'—'))+'</td>'
+   +'<td>'+srcTag+'</td>'
+   +'<td><input type="number" value="'+pf.sold+'" onchange="setPerf(\''+p.id+'\',\'sold\',this.value)"></td>'
+   +'<td class="num">'+fmt(rev)+'</td>'
+   +'<td class="num">'+fmt(disc)+' / '+pct(rev>0?100*disc/rev:0)+'</td>'
+   +'<td class="num" style="color:'+(margin>0?'var(--success)':'var(--accent)')+'"><b>'+fmt(margin)+' / '+pct(rev>0?100*margin/rev:0)+'</b></td>'
+   +'<td><input type="number" value="'+pf.before+'" onchange="setPerf(\''+p.id+'\',\'before\',this.value)"></td>'
+   +'<td><input type="number" value="'+pf.during+'" onchange="setPerf(\''+p.id+'\',\'during\',this.value)"></td>'
+   +'<td><input type="number" value="'+pf.after+'" onchange="setPerf(\''+p.id+'\',\'after\',this.value)"></td>'
+   +'<td>'+qual+'</td><td><button class="btn btn-g btn-sm" onclick="delPromo(\''+p.id+'\')">✕</button></td></tr>';
+ });
+ html+='</tbody><tfoot><tr style="font-weight:800;background:#f8fafc"><td colspan="6">ИТОГО: '+totSold+' кор.</td>'
+  +'<td class="num">'+fmt(totRev)+'</td><td class="num">'+fmt(totDisc)+' / '+pct(totRev>0?100*totDisc/totRev:0)+'</td>'
+  +'<td class="num" style="color:var(--primary)">'+fmt(totMargin)+' / '+pct(totRev>0?100*totMargin/totRev:0)+'</td>'
+  +'<td colspan="4">Рост полки: '+growth+' · Схлопывание: '+collapse+'</td><td></td></tr></tfoot></table></div>';
+ html+='<div class="kpi"><div class="item"><div class="l">Выручка месяца (акции)</div><div class="v">'+fmt(totRev)+'</div></div>'
+  +'<div class="item"><div class="l">Суммарный дисконт</div><div class="v">'+fmt(totDisc)+'</div></div>'
+  +'<div class="item"><div class="l">Валовая маржа</div><div class="v">'+fmt(totMargin)+'</div></div>'
+  +'<div class="item"><div class="l">Доля схлопнувшихся</div><div class="v">'+pct((growth+collapse)>0?100*collapse/(growth+collapse):0)+'</div></div></div>';
+ html+='</div>';
+ el.innerHTML=html;
+}
+function setPerf(id,k,v){const pf=perfOf(id);pf[k]=Math.max(0,+v||0);pf.auto1c=false;if(k==='sold')pf.factRev=0;saveState();renderTab4();}
+function seedDemoPerf(){
+ if(Object.keys(S.perf).length&&!S.promos.some(p=>perfOf(p.id).before===0&&perfOf(p.id).sold===0))return;
+ S.promos.forEach((p,i)=>{const pf=perfOf(p.id);const d=demoPerfSeed[i%demoPerfSeed.length];
+  if(pf.before===0&&pf.sold===0){pf.before=d.before;pf.during=d.during;pf.after=d.after;pf.sold=d.sold;}});
+}
+
+/* ============ ВКЛАДКА 5: СИНХРОНИЗАЦИЯ ============ */
+function activePromos(){return S.promos.filter(p=>p.active);}
+function buildOverrides(){
+ const now=new Date().toISOString();
+ const client_overrides=activePromos().filter(p=>p.tag==='client').map(p=>({
+  inn:p.inn,type:p.mech,params:p.params,stacking:p.stacking,
+  valid_from:p.from,valid_to:p.to,created_by:'promo_planner',created_at:now
+ }));
+ const product_rules=activePromos().filter(p=>p.tag==='product').map(p=>({
+  rule_type:p.mech,skus:p.params.skus||[p.params.sku],params:p.params,stacking:p.stacking,
+  valid_from:p.from,valid_to:p.to,created_by:'promo_planner',created_at:now
+ }));
+ return {generated_at:now,source:'Охотоморье Промо-планер',
+  client_overrides:client_overrides,product_rules:product_rules,
+  portal_settings:{min_order_default:MIN_ORDER_STD,deposit_bonus_std:DEPOSIT_STD,mix_bonus_pct:MIX_PCT,mix_min_categories:3,quant_bonus_pct:QUANT_PCT}};
+}
+function buildSql(){
+ const o=buildOverrides();let sql='-- ОХОТОМОРЬЕ: выгрузка промо-правил в Supabase\n-- Питает B2B-портал (getTierInfo / recalculate подхватывают без правки кода)\n\n';
+ if(!o.client_overrides.length&&!o.product_rules.length)return '-- Нет активных акций для выгрузки.';
+ sql+='BEGIN;\n\n-- 1) Деактивируем истекшие правила\nUPDATE promo_client_rules SET active=false WHERE valid_to < now();\nUPDATE promo_product_rules SET active=false WHERE valid_to < now();\n\n';
+ o.client_overrides.forEach((r,i)=>{
+  sql+='INSERT INTO promo_client_rules (inn, rule_type, params, stacking, valid_from, valid_to, active)\nVALUES (\''+r.inn+'\', \''+r.type+'\', \''+JSON.stringify(r.params).replace(/'/g,"''")+'\', \''+r.stacking+'\', \''+r.valid_from+'\', \''+r.valid_to+'\', true)\nON CONFLICT (inn, rule_type) DO UPDATE SET params=EXCLUDED.params, stacking=EXCLUDED.stacking, valid_from=EXCLUDED.valid_from, valid_to=EXCLUDED.valid_to, active=true;\n\n';
+ });
+ o.product_rules.forEach((r,i)=>{
+  sql+='INSERT INTO promo_product_rules (skus, rule_type, params, stacking, valid_from, valid_to, active)\nVALUES (\''+JSON.stringify(r.skus)+'\', \''+r.rule_type+'\', \''+JSON.stringify(r.params).replace(/'/g,"''")+'\', \''+r.stacking+'\', \''+r.valid_from+'\', \''+r.valid_to+'\', true)\nON CONFLICT (skus, rule_type) DO UPDATE SET params=EXCLUDED.params, stacking=EXCLUDED.stacking, valid_from=EXCLUDED.valid_from, valid_to=EXCLUDED.valid_to, active=true;\n\n';
+ });
+ sql+='COMMIT;';
+ return sql;
+}
+function buildBotQueue(){
+ const rows=[['Канал','ИНН','Компания','Механика','Сообщение','Ссылка авто-входа','Дата рассылки']];
+ activePromos().filter(p=>p.tag==='client').forEach(p=>{
+  const cs=p.inn.split(',');
+  cs.forEach(inn=>{
+   const c=S.clients.find(x=>x.inn===inn.trim());if(!c)return;
+   const gap=gapToNext(c.turnover60);
+   let msg='',gapTxt=gap?fmt(gap):'0 ₽';
+   const link='https://b2b.okhotomorye.ru/?inn='+inn+'&token=autologin-demo';
+   if(p.mech==='upgrade')msg='Здравствуйте, '+c.name+'! До статуса «'+(p.params.target_tier)+'» (скидка '+p.params.target_pct+'%) вам осталось '+gapTxt+' на 60 дней. Наберите его в этом заказе — скидку включим авансом. Ваш кабинет: '+link;
+   else if(p.mech==='cross')msg='Здравствуйте, '+c.name+'! Спеццена на 1 коробку «'+prodById(p.params.sku).name+'» уже в вашем кабинете — расширьте ассортимент до 3 категорий и получите бонус микса +2%. Вход: '+link;
+   else if(p.mech==='sleep')msg='Здравствуйте, '+c.name+'! Для вас временно снижен минимальный заказ до '+fmt(p.params.min_order)+'. Ассортимент ждёт на складе в Люберцах: '+link;
+   else if(p.mech==='deposit')msg='Здравствуйте, '+c.name+'! До '+(new Date(p.to).toLocaleDateString('ru-RU'))+' депозит-бонус усилен: +'+p.params.deposit_pct+'% за фиксацию цены (вместо +2%). Зафиксируйте цену в кабинете: '+link;
+   rows.push(['TG+MAX',inn,c.name,MECH[p.mech].label,msg,link,p.from]);
+  });
+ });
+ activePromos().filter(p=>p.tag==='product').forEach(p=>{
+  const link='https://b2b.okhotomorye.ru/?promo='+p.id;
+  let msg='';
+  if(p.mech==='bundle')msg='Сет из 3 категорий со скидкой '+p.params.pct+'% уже в каталоге B2B-портала. Собирайте сбалансированный заказ: '+link;
+  else if(p.mech==='novelty')msg='Новинка «'+prodById(p.params.sku).name+'» со скидкой '+p.params.pct+'% на первые '+p.params.quota+' коробки в заказе. Успейте: '+link;
+  else if(p.mech==='loco')msg='Берёте ходовую икру «'+prodById(p.params.hit).name+'»? Прицепите пресервы «'+prodById(p.params.trailer).name+'» со скидкой '+p.params.pct+'%: '+link;
+  else if(p.mech==='steps')msg='Ступенчатая скидка на «'+prodById(p.params.sku).name+'»: от '+p.params.steps[0].q+' кор. −'+p.params.steps[0].p+'%, от '+p.params.steps[1].q+' кор. −'+p.params.steps[1].p+'%. Каталог: '+link;
+  rows.push(['TG+MAX','рассылка всем','—',MECH[p.mech].label,msg,link,p.from]);
+ });
+ return rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n');
+}
+function renderTab5(){
+ const el=document.getElementById('tab5');
+ const o=buildOverrides();
+ let html='<div class="card"><h2>Прямая выгрузка в Supabase / JSON для портала</h2>'
+  +'<p class="hint">Портал при авторизации контрагента по ИНН читает таблицы <span class="mono" style="border:none;background:none;padding:0">promo_client_rules</span> и <span class="mono" style="border:none;background:none;padding:0">promo_product_rules</span>. Ниже — готовый объект и SQL-скрипт (upsert с ON CONFLICT).</p>'
+  +'<h3>JSON для Supabase / REST API (POST /rest/v1/rpc/apply_promo_rules)</h3>'
+  +'<div class="mono" id="jsonOut">'+esc(JSON.stringify(o,null,2))+'</div>'
+  +'<div class="row" style="margin-top:10px"><div class="nogrow"><button class="btn btn-p" onclick="copyEl(\'jsonOut\')">Копировать JSON</button></div>'
+  +'<div class="nogrow"><button class="btn btn-p" onclick="dlFile(JSON.stringify(buildOverrides(),null,2),\'okhm_promo_rules.json\',\'application/json\')">⬇ Скачать JSON</button></div></div>';
+ html+='<h3>SQL для Supabase (таблицы promo_client_rules и promo_product_rules)</h3>'
+  +'<div class="mono" id="sqlOut">'+esc(buildSql())+'</div>'
+  +'<div class="row" style="margin-top:10px"><div class="nogrow"><button class="btn btn-p" onclick="copyEl(\'sqlOut\')">Копировать SQL</button></div></div>'
+  +'<p class="hint">Справочно — минимальная схема таблиц: promo_client_rules(inn, rule_type, params jsonb, stacking, valid_from, valid_to, active, UNIQUE(inn, rule_type)); promo_product_rules(skus, rule_type, params jsonb, stacking, valid_from, valid_to, active, UNIQUE(skus, rule_type)).</p></div>';
+ html+='<div class="card"><h2>Экспорт очереди рассылок в Telegram / MAX</h2>'
+  +'<p class="hint">Персональные сообщения с подстановкой {company}, {inn}, {gap} и ссылкой авто-входа в портал. Скачайте CSV или вставьте в webhook-рассыльщик.</p>'
+  +'<div class="mono" id="botOut" style="max-height:260px">'+esc(buildBotQueue())+'</div>'
+  +'<div class="row" style="margin-top:10px"><div class="nogrow"><button class="btn btn-p" onclick="copyEl(\'botOut\')">Копировать очередь</button></div>'
+  +'<div class="nogrow"><button class="btn btn-p" onclick="dlFile(buildBotQueue(),\'okhm_bot_queue.csv\',\'text/csv\')">⬇ Скачать CSV</button></div>'
+  +'<div class="nogrow"><button class="btn btn-p" onclick="sendWebhook()">▶ Отправить через webhook (демо)</button></div></div></div>';
+ /* Симулятор */
+ const cOpts=S.clients.map(c=>'<option value="'+c.inn+'">'+esc(c.name)+' — '+c.inn+'</option>').join('');
+ html+='<div class="card"><h2>Предпросмотр «Глазами клиента в портале»</h2>'
+  +'<p class="hint">Выберите ИНН, соберите корзину в коробочных квантах — симулятор пересчитает спецификацию ровно по формуле recalculate() портала: статус → микс ≥3 категорий (+2%) → кратность коробкам (+1%) → депозит (+2% или усиленный) → промо-правила (по режиму стыковки) → минимальный заказ.</p>'
+  +'<div class="row">'
+  +'<div><label>Контрагент (по ИНН)</label><select id="sim_cli" onchange="simClientChange()">'+cOpts+'</select></div>'
+  +'<div class="nogrow"><label style="visibility:hidden">x</label><button class="btn btn-g" onclick="randomCart()">🎲 Заполнить демо-корзину</button></div></div>'
+  +'<div id="sim_body"></div></div>';
+ el.innerHTML=html;
+ if(!cartSim.inn)cartSim.inn=S.clients[0]?S.clients[0].inn:null;
+ if(cartSim.inn)document.getElementById('sim_cli').value=cartSim.inn;
+ renderSim();
+}
+function copyEl(id){const t=document.getElementById(id).innerText;navigator.clipboard.writeText(t).then(()=>toast('Скопировано в буфер')).catch(()=>toast('Не удалось скопировать'));}
+function sendWebhook(){toast('Демо: очередь из '+(buildBotQueue().split('\n').length-1)+' сообщений отправлена на webhook TG/MAX');}
+function simClientChange(){cartSim.inn=document.getElementById('sim_cli').value;renderSim();}
+function randomCart(){
+ cartSim.qty={};cartSim.deposit=false;
+ for(let i=0;i<4;i++){const p=products[Math.floor(Math.random()*products.length)];cartSim.qty[p.id]=p.pack*(1+Math.floor(Math.random()*4));}
+ renderSim();
+}
+function simBenefitFor(inn,now){
+ /* Возвращает клиентские промо для ИНН */
+ return S.promos.filter(p=>p.tag==='client'&&p.active&&(p.inn||'').split(',').map(x=>x.trim()).includes(inn));
+}
+function productPromosActive(now){return S.promos.filter(p=>p.tag==='product'&&p.active);}
+function renderSim(){
+ const body=document.getElementById('sim_body');if(!body)return;
+ const c=S.clients.find(x=>x.inn===cartSim.inn);
+ if(!c){body.innerHTML='<p class="hint">Нет контрагента.</p>';return;}
+ const t=tierOf(c.turnover60);
+ const cpromos=simBenefitFor(c.inn);
+ const ppromos=productPromosActive();
+ const sleepMin=(cpromos.find(p=>p.mech==='sleep')||{}).params?cpromos.find(p=>p.mech==='sleep').params.min_order:null;
+ const minOrder=sleepMin||MIN_ORDER_STD;
+ const dpromo=cpromos.find(p=>p.mech==='deposit');
+ const depositPct=dpromo?dpromo.params.deposit_pct:DEPOSIT_STD;
+ const mixCats=new Set(Object.keys(cartSim.qty).map(id=>prodById(+id).cat));
+ const quantOk=Object.keys(cartSim.qty).every(id=>{const p=prodById(+id);return cartSim.qty[id]%p.pack===0;});
+ const cartSum=Object.keys(cartSim.qty).reduce((s,id)=>s+priceOf(prodById(+id))*cartSim.qty[id],0);
+ /* Аванс апгрейда */
+ let effTierPct=t.pct,effTierName=t.name,advance='';
+ const up=cpromos.find(p=>p.mech==='upgrade');
+ if(up&&gapToNext(c.turnover60)!==null&&gapToNext(c.turnover60)<=cartSum){
+  effTierPct=up.params.target_pct;effTierName=up.params.target_tier;
+  advance='<span class="tag t-ok">АПГРЕД АВАНСОМ</span>';
+ }
+ let lines='',base=0,discRub=0,profit=0;
+ Object.keys(cartSim.qty).forEach(k=>{
+  const id=+k,qty=cartSim.qty[id],sku=prodById(id);
+  const lineBase=priceOf(sku)*qty;base+=lineBase;
+  /* Промо, применимые к строке */
+  const promosLine=[];
+  ppromos.forEach(p=>{
+   if(p.mech==='novelty'&&p.params.sku===id){
+    const boxes=qty/sku.pack;
+    const qBoxes=Math.min(boxes,p.params.quota);
+    promosLine.push({p,pct:p.params.pct,qtyAff:Math.round(qBoxes*sku.pack),note:'квота '+p.params.quota+' кор.'});
+   }
+   if(p.mech==='steps'&&p.params.sku===id){
+    const boxes=Math.floor(qty/sku.pack);
+    let pct=0,note='';
+    p.params.steps.forEach(s=>{if(boxes>=s.q){pct=s.p;note='от '+s.q+' кор.';}});
+    if(pct)promosLine.push({p,pct,qtyAff:qty,note});
+   }
+   if(p.mech==='loco'&&p.params.trailer===id){
+    if(cartSim.qty[p.params.hit])promosLine.push({p,pct:p.params.pct,qtyAff:qty,note:'паровоз, хит '+p.params.hit});
+   }
+   if(p.mech==='bundle'&&p.params.skus.includes(id)){
+    const all=p.params.skus.every(sid=>cartSim.qty[sid]);
+    if(all)promosLine.push({p,pct:p.params.pct,qtyAff:qty,note:'сет из 3 категорий'});
+   }
+  });
+  cpromos.forEach(p=>{
+   if(p.mech==='cross'&&p.params.sku===id){
+    const qAff=Math.min(qty,sku.pack);
+    promosLine.push({p,pct:p.params.pct,qtyAff:qAff,note:'1 коробка по спеццене'});
+   }
+  });
+  /* Режим стыковки: базовые бенефиты против промо */
+  let benefitsPct=effTierPct+(mixCats.size>=3?MIX_PCT:0)+(quantOk?QUANT_PCT:0)+(cartSim.deposit?depositPct:0);
+  let promoMaxPct=promosLine.reduce((m,x)=>Math.max(m,x.pct),0);
+  let pctLine;
+  let stacks=[];
+  promosLine.forEach(x=>stacks.push(x.p.stacking));
+  let anyCapped=promosLine.some(x=>x.p.stacking==='sum_capped');
+  if(promosLine.length){
+   if(anyCapped||stacks.every(x=>x==='sum_capped')){
+    pctLine=Math.min(benefitsPct+promoMaxPct,S.settings.cap);
+    const maxPct=100*(1-sku.cost/(priceOf(sku)*(1-S.settings.marginFloor/100)));
+    if(pctLine>maxPct){pctLine=maxPct;}
+   }else{
+    pctLine=Math.max(benefitsPct,promoMaxPct);
+   }
+  }else pctLine=benefitsPct;
+  const finalP=priceOf(sku)*(1-pctLine/100);
+  const dRub=priceOf(sku)*qty-finalP*qty;discRub+=dRub;
+  profit+=(finalP-sku.cost)*qty;
+  const plTxt=promosLine.map(x=>esc(x.p.name.split('·')[0].trim())+(x.note?' ('+x.note+')':'')).join('; ')||'—';
+  lines+='<tr><td>'+esc(sku.name)+'</td><td>'+sku.weight+'</td><td class="num">'+qty+' ед. ('+Math.floor(qty/sku.pack)+' кор.)</td>'
+   +'<td class="num">'+fmt(priceOf(sku))+'</td><td class="num" style="color:var(--accent)">'+pct(pctLine)+'</td><td class="num">'+fmt(finalP)+'</td>'
+   +'<td class="num">'+fmt(finalP*qty)+'</td><td style="font-size:11.5px">'+plTxt+'</td></tr>';
+ });
+ const finalSum=base-discRub;
+ const okSum=finalSum>=minOrder;
+ const marginPctAll=finalSum>0?100*profit/finalSum:0;
+ let body_html='<div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th>Товар</th><th>Фасовка</th><th>Заказ (ед. / кор.)</th><th>Цена прайса</th><th>Скидка строки</th><th>Цена после скидки</th><th>Сумма строки</th><th>Промо</th></tr></thead><tbody>';
+ body_html+=lines||'<tr><td colspan="8" style="text-align:center;color:var(--muted)">Корзина пуста — добавьте товары ниже или нажмите «Заполнить демо-корзину».</td></tr>';
+ body_html+='</tbody></table></div>';
+ body_html+='<h3>Каталог (введите единицы — квант коробки: см. столбец)</h3><div style="max-height:280px;overflow-y:auto"><table><thead><tr><th>SKU</th><th>Наименование</th><th>Квант (ед. в кор.)</th><th>Цена</th><th>Ед.</th><th></th></tr></thead><tbody>';
+ products.forEach(p=>{
+  body_html+='<tr><td class="mono">'+p.id+'</td><td style="font-size:12.5px">'+esc(p.name)+'</td><td class="num">'+p.pack+'</td><td class="num">'+fmt(priceOf(p))+'</td>'
+   +'<td><input type="number" min="0" step="1" value="'+(cartSim.qty[p.id]||0)+'" onchange="setCartQty('+p.id+',this.value)" style="width:80px"></td>'
+   +'<td class="mono" style="font-size:11px;color:var(--muted)">'+p.cat+'</td></tr>';
+ });
+ body_html+='</tbody></table></div>';
+ body_html+='<div class="grid2" style="margin-top:14px"><div>'
+  +'<div class="bonus-list" style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:12px">'
+  +'<div style="font-weight:700;color:var(--primary);margin-bottom:6px">Бенефиты портала для '+esc(c.name)+'</div>'
+  +'<div class="sum-line"><span>Статус: '+effTierName+'</span><b>'+pct(effTierPct)+'</b></div>'
+  +'<div class="sum-line"><span>Ассортиментный микс ('+mixCats.size+' кат. '+ (mixCats.size>=3?'≥3 ✓':'<3 ✕') +')</span><b>'+pct(mixCats.size>=3?MIX_PCT:0)+'</b></div>'
+  +'<div class="sum-line"><span>Кратность коробкам ('+(quantOk?'да ✓':'нет ✕')+')</span><b>'+pct(quantOk?QUANT_PCT:0)+'</b></div>'
+  +'<div class="sum-line"><span>Депозитный бонус</span><b>'+pct(cartSim.deposit?depositPct:0)+'</b></div>'
+  +'<label class="deposit-check" style="font-size:12.5px;display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" '+(cartSim.deposit?'checked':'')+' onchange="cartSim.deposit=this.checked;renderSim()"> Фиксация цены депозитом</label>'
+  +(advance?'<div style="margin-top:8px">'+advance+' статус «'+effTierName+'» включён авансом, т.к. корзина покрывает добор.</div>':'')
+  +'</div></div><div>'
+  +'<div class="sum-line" style="font-size:15px"><span>Сумма по прайсу:</span><b>'+fmt(base)+'</b></div>'
+  +'<div class="sum-line" style="font-size:15px;color:var(--accent)"><span>Итоговая скидка:</span><b>−'+fmt(discRub)+'</b></div>'
+  +'<div class="sum-line" style="font-size:20px;font-weight:800;color:var(--primary)"><span>К оплате:</span><span>'+fmt(finalSum)+'</span></div>'
+  +'<div class="sum-line" style="font-size:13px;color:'+(marginPctAll>=S.settings.marginFloor?'var(--success)':'var(--accent)')+'"><span>Валовая маржа портала:</span><b>'+fmt(profit)+' ('+pct(marginPctAll)+')</b></div>'
+  +'<div class="sum-line" style="font-size:13px"><span>Мин. заказ (для этого ИНН):</span><b>'+fmt(minOrder)+'</b></div>'
+  +(okSum?'<div class="alert a-ok show" style="display:block">✓ Минимальный заказ соблюдён — заказ можно отправлять на zakaz@topikra.ru / в 1С.</div>':'<div class="alert a-warn show" style="display:block">До минимального заказа не хватает <b>'+fmt(minOrder-finalSum)+'</b>.</div>')
+  +'</div></div>';
+ body.innerHTML=body_html;
+}
+function setCartQty(id,v){const q=+v||0;if(q>0)cartSim.qty[id]=q;else delete cartSim.qty[id];renderSim();}
+
+/* ============ INIT ============ */
+S.promos=S.promos||[];S.perf=S.perf||{};S.salesLog=S.salesLog||[];
+const loaded=loadState();
+if(loaded){S=loaded;S.settings=S.settings||{cap:10,marginFloor:15};S.perf=S.perf||{};S.salesLog=S.salesLog||[];}
+else{S.clients=demoClients();}
+seedDemoPerf();
+renderAll();
+</script>
+</body>
+</html>
